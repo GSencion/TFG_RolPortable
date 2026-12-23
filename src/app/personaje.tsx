@@ -38,6 +38,9 @@ import InputPicaro from "@/componentes/inputsClases/picaro";
 
 // Importación de los estilos globales
 import { estilosGlobales } from "@/constants/estilos_globales";
+// Importamos los componentes para el almacenamiento
+import { guardarPersonaje } from "../almacenamiento/almacenaje";
+// import {guardarPersonaje} from "./almacenamiento/almacenaje"
 
 export default function Personaje() {
   // Variable con la que se medirá el la horientación de la pantalla y los respctivos cambios a realizar
@@ -70,7 +73,7 @@ export default function Personaje() {
   });
 
   // Objeto donde se almacenarán los valores de los inputs introducidos por el usuario
-  const [datosPersonaje, setDatosPersonaje] = useState({
+  const [datosPersonaje, setDatosPersonaje] = useState<any>({
     nombre: "",
     nivel: 0,
     puntosGolpeMaximos: 0,
@@ -78,7 +81,7 @@ export default function Personaje() {
     puntosGolpeTemporales: 0,
     tipoDado: "",
     claseArmadura: 0,
-    iniciativa: 0,
+    iniciativa: "",
     velocidad: 0,
     salvacionMuerteFallida: 0,
     salvacionMuerteSuperada: 0,
@@ -147,7 +150,7 @@ export default function Personaje() {
       espacioConjuroNivelSiete: 0,
       espacioConjuroNivelOcho: 0,
       espacioConjuroNivelNueve: 0,
-      bonficadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: 0,
       cdSalvacionConjuro: 0,
     },
     explorador: {
@@ -237,19 +240,37 @@ export default function Personaje() {
     },
   });
 
-  // Condicional que evalua la clase escogida e imprime los inputs necesarios de cada clase
-  // if (
-  //   clase === "Bárbaro" ||
-  //   clase === "Guerrero" ||
-  //   clase === "Monje" ||
-  //   clase === "Pícaro"
-  // ) {
-  //   // Clases físicas
-  // } else if (clase === "Explorador" || clase === "Brujo") {
-  //   // Clases hibridas o espciales
-  // } else {
-  //   // Clases mágicas
-  // }
+  // Funciones asincronas que almacenarán o cargarán los datos
+  // Guardar
+  async function guardarDatos() {
+    // Condicional que evalua si el nombre esta vacio
+    if (datosPersonaje.nombre.trim() === "") {
+      console.log("Introduce un nombre para el personaje");
+      return;
+    }
+
+    // Agrupamos todos los datos del personaje
+    const estadoPersonaje = {
+      ...datosPersonaje,
+      clase: clase,
+      escudo: plantilla?.escudo,
+      datosEspecificos,
+      estadosAlterados,
+    };
+
+    // Guardamos el personaje
+    const resultado = await guardarPersonaje(estadoPersonaje);
+
+    if (resultado === "guardado") {
+      console.log("Personaje guardado correctamente");
+    } else if (resultado === "duplicado") {
+      console.log("El nombre ya está en uso");
+    } else {
+      console.log("Se ha producido un error al guardar");
+    }
+    // await comprobarAlmacenamiento();
+  }
+  // Actualizar personaje
   return (
     // Contenedor principal/Body
     <SafeAreaView
@@ -288,7 +309,7 @@ export default function Personaje() {
                     estilosGlobales.inputsGeneral,
                     estilosGlobales.inputTamanyoMediano,
                   ]}
-                  // placeholder="Nombre del personaje"
+                  value={datosPersonaje.nombre}
                   onChangeText={(entrada) =>
                     setDatosPersonaje({ ...datosPersonaje, nombre: entrada })
                   }
@@ -300,6 +321,7 @@ export default function Personaje() {
                     estilosGlobales.inputTamanyoPequenyo,
                   ]}
                   keyboardType="numeric"
+                  value={datosPersonaje.nivel}
                   // placeholder="Nivel de personaje"
                   onChangeText={(entrada) =>
                     setDatosPersonaje({
@@ -311,15 +333,13 @@ export default function Personaje() {
               </View>
               {/* Botones para la gestion del almacenamiento del personaje */}
               <View style={estilosPlantilla.containerBotones}>
+                {/* Guardar personaje */}
                 <Pressable
                   style={[
                     estilosPlantilla.botones,
                     estilosPlantilla.botonGuardar,
                   ]}
-                  // onPress={() => {
-                  //   setModalVisible(!modalVisible);
-                  //   // setOcultarBotones(true);
-                  // }}
+                  onPress={guardarDatos}
                 >
                   <Text style={estilosPlantilla.botonesTexto}>
                     Guardar personaje
@@ -330,6 +350,7 @@ export default function Personaje() {
                     // style={estilos.iconoCerrarModal}
                   ></Ionicons>
                 </Pressable>
+                {/* Borrar personaje */}
                 <Pressable
                   style={[
                     estilosPlantilla.botones,
@@ -364,6 +385,7 @@ export default function Personaje() {
                   estilosGlobales.inputsGeneral,
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
+                value={datosPersonaje.tipoDado}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({ ...datosPersonaje, tipoDado: entrada })
                 }
@@ -380,7 +402,7 @@ export default function Personaje() {
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
                 keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                value={datosPersonaje.puntosGolpeMaximos}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
@@ -400,7 +422,7 @@ export default function Personaje() {
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
                 keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                value={datosPersonaje.puntosGolpeActuales}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
@@ -420,7 +442,7 @@ export default function Personaje() {
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
                 keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                value={datosPersonaje.puntosGolpeTemporales}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
@@ -440,7 +462,7 @@ export default function Personaje() {
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
                 keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                value={datosPersonaje.claseArmadura}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
@@ -457,12 +479,12 @@ export default function Personaje() {
                   estilosGlobales.inputsGeneral,
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
-                keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                // keyboardType="numeric"
+                value={datosPersonaje.iniciativa}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
-                    iniciativa: Number(entrada),
+                    iniciativa: entrada,
                   })
                 }
               ></TextInput>
@@ -478,7 +500,7 @@ export default function Personaje() {
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
                 keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                value={datosPersonaje.velocidad}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
@@ -498,7 +520,7 @@ export default function Personaje() {
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
                 keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                value={datosPersonaje.salvacionMuerteSuperada}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
@@ -518,7 +540,7 @@ export default function Personaje() {
                   estilosGlobales.inputTamanyoPequenyo,
                 ]}
                 keyboardType="numeric"
-                // placeholder="Nivel de personaje"
+                value={datosPersonaje.salvacionMuerteFallida}
                 onChangeText={(entrada) =>
                   setDatosPersonaje({
                     ...datosPersonaje,
@@ -800,7 +822,7 @@ const estilosPlantilla = StyleSheet.create({
     height: 50,
   },
   botonGuardar: {
-    backgroundColor: "FFFD33D",
+    backgroundColor: "#FFFD33D",
   },
   botonBorrar: {},
   botonesTexto: {

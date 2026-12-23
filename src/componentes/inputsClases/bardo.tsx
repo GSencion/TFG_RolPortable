@@ -45,6 +45,7 @@ export default function InputBardo({ datosBardo, setDatosBardo }: any) {
             estilosGlobales.inputsGeneral,
             estilosGlobales.inputTamanyoPequenyo,
           ]}
+          keyboardType="numeric"
           value={datosBardo.bonificadorAtaqueConjuro}
           onChangeText={(valor) => {
             setDatosBardo({
@@ -63,6 +64,7 @@ export default function InputBardo({ datosBardo, setDatosBardo }: any) {
             estilosGlobales.inputsGeneral,
             estilosGlobales.inputTamanyoPequenyo,
           ]}
+          keyboardType="numeric"
           value={datosBardo.cdSalvacionConjuro}
           onChangeText={(valor) => {
             setDatosBardo({ ...datosBardo, cdSalvacionConjuro: Number(valor) });

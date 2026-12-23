@@ -18,7 +18,13 @@ import { clases } from "@/componentes/clases";
 
 //Importación del componente para la imagen
 import { Image } from "expo-image";
-import { useState } from "react";
+
+// Importamos el useState y useEffect
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
+
+// Importamos la función que renderizará en index.tsx el listado de personajes existentes
+import { cargarListaPersonajes } from "../../almacenamiento/almacenaje";
 
 //Constante donde se almacenaraá dicha imagen
 const imagenLogo = require("@/assets/images/Logotipo.png");
@@ -36,8 +42,31 @@ export default function Index() {
   // const [claseImagenPersonajeNuevo, setclaseImagenPersonajeNuevo] = useState(
   //   require(""),
   // );
+  // Generamos una variable que almacenará el listado de personajes
+  const [personajesGuardados, setPersonajesGuardados] = useState<any[]>([]);
+
+  // Función donde se consulta el amacenamiento
+  // useFocusEffect(() => {
+  //   async function recuperarPersonajes() {
+  //     const personajes = await cargarListaPersonajes();
+  //     setPersonajesGuardados(personajes);
+  //   }
+  //   recuperarPersonajes();
+  // }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      async function recuperarPersonajes() {
+        const personajes = await cargarListaPersonajes();
+        setPersonajesGuardados(personajes);
+      }
+      recuperarPersonajes();
+    }, []),
+  );
+
   //Constante donde se almacena el resultado de la clase seleccionaada
   const [claseSeleccionada, setClaseElegida] = useState<any>(null);
+
   // //Función que recoge y evalua el botón presionado y, a su vez, devuelve la id de este
   function gestionPersonajes(idClase: string) {
     //Condicional para evaluar el boton presionado
@@ -114,7 +143,25 @@ export default function Index() {
               <Text style={estilos.botones}>Nuevo personaje</Text>
             </Pressable>
           </View>
-          {/* Contenedor que almacen la imagen de la clase arquetipo de cada tarjeta */}
+          {personajesGuardados.map((personaje, index) => (
+            <View style={estilos.tarjetas} key={index}>
+              <View style={estilos.contenedorImagenesTarjeta}>
+                <Image
+                  source={personaje.escudo}
+                  style={estilos.tarjetasImagen}
+                />
+              </View>
+              <Pressable
+                style={estilos.textoTarjetas}
+                onPress={() => {
+                  console.log("Personaje Seleccionado", personaje.nombre);
+                }}
+              >
+                <Text style={estilos.botones}>{personaje.nombre}</Text>
+              </Pressable>
+            </View>
+          ))}
+          {/* Contenedor que almacen la imagen de la clase arquetipo de cada tarjeta
           <View style={estilos.tarjetas}>
             <View style={estilos.contenedorImagenesTarjeta}>
               <Image source={imagenLogo} style={estilos.tarjetasImagen} />
@@ -125,7 +172,7 @@ export default function Index() {
             >
               <Text style={estilos.botones}>Personaje 1</Text>
             </Pressable>
-          </View>
+          </View> */}
         </View>
       </ScrollView>
       {/* Ventana modal la cual funciona de manera similar al hacer clic en el icono de "x" para cerrar, llama a las mismas funciones que a la hora de abrir y cambia el estado de ambas */}
@@ -170,12 +217,8 @@ export default function Index() {
                     style={estilos.botonesClase}
                     id={clase.id}
                     onPress={() => {
-                      // gestionPersonajes(clase.id);
-                      // setModalVisible(!modalVisible);
                       setOcultarBotones(false);
                       setClasePersonajeNuevo(clase.id);
-                      // setClaseSeleccionada(clase);
-                      // console.log(claseSeleccionada);
                     }}
                   >
                     <Text style={estilos.textoBotonesClase}>{clase.id}</Text>
@@ -258,11 +301,12 @@ const estilos = StyleSheet.create({
   },
   tarjetas: {
     //backgroundColor: "red",
-    //borderWidth: 1,
-    borderColor: "pink",
+    // borderWidth: 1,
+    // borderColor: "pink",
     width: "45%",
-    height: "100%",
+    height: "auto",
     flexDirection: "row",
+    flexWrap: "wrap",
   },
   contenedorImagenesTarjeta: {
     alignItems: "center",
