@@ -38,6 +38,10 @@ import InputPicaro from "@/componentes/inputsClases/picaro";
 
 // Importación de los estilos globales
 import { estilosGlobales } from "@/constants/estilos_globales";
+
+// Importamos el componente de audio de expo-audio
+import { useAudioPlayer } from "expo-audio";
+
 // Importamos los componentes para el almacenamiento
 import {
   cargarPersonaje,
@@ -60,9 +64,10 @@ export default function Personaje() {
   // Variable donde se almacenará la imagen/escudo de la clase arquetipo
   const claseEscudo = plantilla?.escudo;
 
-  // const [recursosPersonaje, setRecursosPersonaje] = useState(() =>
-  //   structuredClone(plantilla),
-  // );
+  // Variable que almacenará el audio
+  const estadoSonido = useAudioPlayer(
+    require("@/assets/audio/efecto_sonido_estados.mp3"),
+  );
 
   // Array donde se almacenarán los booleanos de los estados alterados
   const [estadosAlterados, setEstadosAlterados] = useState({
@@ -758,6 +763,8 @@ export default function Personaje() {
                     ...estadosAlterados,
                     [estado]: !activo,
                   });
+                  estadoSonido.seekTo(0);
+                  estadoSonido.play();
                 }}
               >
                 <Text
