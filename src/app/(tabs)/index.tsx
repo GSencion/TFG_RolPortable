@@ -154,7 +154,13 @@ export default function Index() {
               <Pressable
                 style={estilos.textoTarjetas}
                 onPress={() => {
-                  console.log("Personaje Seleccionado", personaje.nombre);
+                  router.push({
+                    pathname: "../personaje",
+                    params: {
+                      nombre: personaje.nombre,
+                      clase: personaje.clase,
+                    },
+                  });
                 }}
               >
                 <Text style={estilos.botones}>{personaje.nombre}</Text>

@@ -20,7 +20,7 @@ import { clases } from "@/componentes/clases";
 //Importamos el componente de los estilos globales
 import { useLocalSearchParams } from "expo-router";
 //Importamos el useState desde react
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // Importamos los componentes que almacenan los inputs de cada clase arquetipo
 import InputBarbaro from "@/componentes/inputsClases/barbaro";
@@ -39,8 +39,11 @@ import InputPicaro from "@/componentes/inputsClases/picaro";
 // Importación de los estilos globales
 import { estilosGlobales } from "@/constants/estilos_globales";
 // Importamos los componentes para el almacenamiento
-import { guardarPersonaje } from "../almacenamiento/almacenaje";
-// import {guardarPersonaje} from "./almacenamiento/almacenaje"
+import {
+  cargarPersonaje,
+  eliminarPersonaje,
+  guardarPersonaje,
+} from "../almacenamiento/almacenaje";
 
 export default function Personaje() {
   // Variable con la que se medirá el la horientación de la pantalla y los respctivos cambios a realizar
@@ -49,7 +52,7 @@ export default function Personaje() {
   const horizontal = width > height;
 
   // Declaramos la variable que tiene el identificador  que recogerá el objeto enviado y desde la cual se obtendrán los datos necesarios par alos inputs así como para su almacenamiento
-  const { clase } = useLocalSearchParams();
+  const { clase, nombre } = useLocalSearchParams();
 
   // Variable en la que se evalua el identificador enviado desde index.tsx y se obtiene la clase arquetipo desde el objeto clases al encontrar una coincidencia con el metodo ".find()"
   const plantilla = clases.find((item) => item.id === clase);
@@ -202,7 +205,7 @@ export default function Personaje() {
       espacioConjuroNivelSiete: 0,
       espacioConjuroNivelOcho: 0,
       espacioConjuroNivelNueve: 0,
-      bonficadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: 0,
       cdSalvacionConjuro: 0,
     },
     monje: {
@@ -241,6 +244,20 @@ export default function Personaje() {
   });
 
   // Funciones asincronas que almacenarán o cargarán los datos
+  // Cargar personaje
+  useEffect(() => {
+    async function recuperarDatos() {
+      if (nombre) {
+        const personajeGuardado = await cargarPersonaje(nombre as string);
+        if (personajeGuardado) {
+          setDatosPersonaje(personajeGuardado);
+          setDatosEspecificos(personajeGuardado.datosEspecificos);
+          setEstadosAlterados(personajeGuardado.estadosAlterados);
+        }
+      }
+    }
+    recuperarDatos();
+  }, [nombre]);
   // Guardar
   async function guardarDatos() {
     // Condicional que evalua si el nombre esta vacio
@@ -271,6 +288,14 @@ export default function Personaje() {
     // await comprobarAlmacenamiento();
   }
   // Actualizar personaje
+  // Borrar personaje
+  async function borrarDatos() {
+    const resultado = await eliminarPersonaje(datosPersonaje.nombre);
+
+    if (resultado) {
+      console.log("Personaje eliminado");
+    }
+  }
   return (
     // Contenedor principal/Body
     <SafeAreaView
@@ -356,10 +381,7 @@ export default function Personaje() {
                     estilosPlantilla.botones,
                     estilosPlantilla.botonBorrar,
                   ]}
-                  // onPress={() => {
-                  //   setModalVisible(!modalVisible);
-                  //   // setOcultarBotones(true);
-                  // }}
+                  onPress={borrarDatos}
                 >
                   <Text style={estilosPlantilla.botonesTexto}>
                     Borrar personaje

@@ -114,10 +114,35 @@ export async function cargarListaPersonajes() {
   }
 }
 
-export async function comprobarAlmacenamiento() {
-  const claves = await AsyncStorage.getAllKeys();
+// Función para eliminar los personajes
+export async function eliminarPersonaje(nombre: string) {
+  try {
+    // Obtenemos y almacenamos el nombre del personaje
+    const almacenaje = crearClave(nombre);
 
-  const personajes = claves.filter((clave) => clave.startsWith("RolPortable:"));
+    // Comprobamos si existe el personaje
+    const personajeExistente = await AsyncStorage.getItem(almacenaje);
 
-  console.log("Personajes almacenados:", personajes);
+    if (personajeExistente === null) {
+      console.log("El personaje no existe");
+      return false;
+    }
+
+    // Borrado del personaje
+    await AsyncStorage.removeItem(almacenaje);
+
+    console.log("Personaje eliminado correctamente");
+    return true;
+  } catch (error) {
+    console.error("Error al eliminar el personaje:", error);
+    return false;
+  }
 }
+
+// export async function comprobarAlmacenamiento() {
+//   const claves = await AsyncStorage.getAllKeys();
+
+//   const personajes = claves.filter((clave) => clave.startsWith("RolPortable:"));
+
+//   console.log("Personajes almacenados:", personajes);
+// }
