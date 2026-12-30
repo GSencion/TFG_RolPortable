@@ -62,11 +62,11 @@ export default function InputMago({ datosMago, setDatosMago }: any) {
             estilosGlobales.inputTamanyoPequenyo,
           ]}
           value={datosMago.bonficadorAtaqueConjuro}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           onChangeText={(valor) => {
             setDatosMago({
               ...datosMago,
-              bonificadorAtaqueConjuro: Number(valor),
+              bonificadorAtaqueConjuro: valor,
             });
           }}
         ></TextInput>

@@ -55,11 +55,11 @@ export default function InputExplorador({
             estilosGlobales.inputTamanyoPequenyo,
           ]}
           value={datosExplorador.cdSalvacionConjuro}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           onChangeText={(valor) => {
             setDatosExplorador({
               ...datosExplorador,
-              cdSalvacionConjuro: Number(valor),
+              cdSalvacionConjuro: valor,
             });
           }}
         ></TextInput>

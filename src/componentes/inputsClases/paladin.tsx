@@ -69,11 +69,11 @@ export default function InputPaladin({ datosPaladin, setDatosPaladin }: any) {
             estilosGlobales.inputTamanyoPequenyo,
           ]}
           value={String(datosPaladin.cdSalvacionConjuro)}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           onChangeText={(valor) => {
             setDatosPaladin({
               ...datosPaladin,
-              cdSalvacionConjuro: Number(valor),
+              cdSalvacionConjuro: valor,
             });
           }}
         ></TextInput>

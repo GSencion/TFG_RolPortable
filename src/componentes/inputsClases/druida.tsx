@@ -53,11 +53,11 @@ export default function InputDruida({ datosDruida, setDatosDruida }: any) {
             estilosGlobales.inputTamanyoPequenyo,
           ]}
           value={datosDruida.bonficadorAtaqueConjuro}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           onChangeText={(valor) => {
             setDatosDruida({
               ...datosDruida,
-              bonificadorAtaqueConjuro: Number(valor),
+              bonificadorAtaqueConjuro: valor,
             });
           }}
         ></TextInput>

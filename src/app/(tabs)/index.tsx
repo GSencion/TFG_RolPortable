@@ -167,18 +167,6 @@ export default function Index() {
               </Pressable>
             </View>
           ))}
-          {/* Contenedor que almacen la imagen de la clase arquetipo de cada tarjeta
-          <View style={estilos.tarjetas}>
-            <View style={estilos.contenedorImagenesTarjeta}>
-              <Image source={imagenLogo} style={estilos.tarjetasImagen} />
-            </View>
-            <Pressable
-              onPress={() => gestionPersonajes("lista")}
-              style={estilos.textoTarjetas}
-            >
-              <Text style={estilos.botones}>Personaje 1</Text>
-            </Pressable>
-          </View> */}
         </View>
       </ScrollView>
       {/* Ventana modal la cual funciona de manera similar al hacer clic en el icono de "x" para cerrar, llama a las mismas funciones que a la hora de abrir y cambia el estado de ambas */}

@@ -51,11 +51,11 @@ export default function InputHechicero({
             estilosGlobales.inputTamanyoPequenyo,
           ]}
           value={datosHechicero.bonficadorAtaqueConjuro}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           onChangeText={(valor) => {
             setDatosHechicero({
               ...datosHechicero,
-              bonificadorAtaqueConjuro: Number(valor),
+              bonificadorAtaqueConjuro: valor,
             });
           }}
         ></TextInput>

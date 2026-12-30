@@ -42,7 +42,8 @@ export async function actualizarPersonaje(nombre: string, nuevosDatos: object) {
     const datosGuardados = await AsyncStorage.getItem(almacenaje);
 
     if (datosGuardados === null) {
-      console.log("El personaje no existe");
+      alert("No hay datos que borrar");
+      // console.log("El personaje no existe");
       return false;
     }
 
@@ -124,7 +125,8 @@ export async function eliminarPersonaje(nombre: string) {
     const personajeExistente = await AsyncStorage.getItem(almacenaje);
 
     if (personajeExistente === null) {
-      console.log("El personaje no existe");
+      alert("No hay datos que borrar");
+      // console.log("El personaje no existe");
       return false;
     }
 

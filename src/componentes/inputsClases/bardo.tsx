@@ -45,12 +45,12 @@ export default function InputBardo({ datosBardo, setDatosBardo }: any) {
             estilosGlobales.inputsGeneral,
             estilosGlobales.inputTamanyoPequenyo,
           ]}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           value={datosBardo.bonificadorAtaqueConjuro}
           onChangeText={(valor) => {
             setDatosBardo({
               ...datosBardo,
-              bonificadorAtaqueConjuro: Number(valor),
+              bonificadorAtaqueConjuro: valor,
             });
           }}
         ></TextInput>

@@ -45,11 +45,11 @@ export default function InputBrujo({ datosBrujo, setDatosBrujo }: any) {
             estilosGlobales.inputTamanyoPequenyo,
           ]}
           value={datosBrujo.bonificadorAtaqueConjuro}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           onChangeText={(valor) => {
             setDatosBrujo({
               ...datosBrujo,
-              bonificadorAtaqueConjuro: Number(valor),
+              bonificadorAtaqueConjuro: valor,
             });
           }}
         ></TextInput>

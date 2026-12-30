@@ -49,7 +49,7 @@ export const clases = [
     espacioConjuroNivelOcho: Number,
     espacioConjuroNivelNueve: Number,
     canalizadorArcano: String,
-    bonficadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {
@@ -70,7 +70,7 @@ export const clases = [
     nivelDeConjuro: Number,
     arcanumMistico: String,
     maestroSobrenatural: String,
-    bonificadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {
@@ -98,7 +98,7 @@ export const clases = [
     espacioConjuroNivelSiete: Number,
     espacioConjuroNivelOcho: Number,
     espacioConjuroNivelNueve: Number,
-    bonficadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {
@@ -126,7 +126,7 @@ export const clases = [
     espacioConjuroNivelSiete: Number,
     espacioConjuroNivelOcho: Number,
     espacioConjuroNivelNueve: Number,
-    bonficadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {
@@ -149,7 +149,7 @@ export const clases = [
     espacioConjuroNivelTres: Number,
     espacioConjuroNivelCuatro: Number,
     espacioConjuroNivelCinco: Number,
-    bonficadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {
@@ -201,7 +201,7 @@ export const clases = [
     espacioConjuroNivelSiete: Number,
     espacioConjuroNivelOcho: Number,
     espacioConjuroNivelNueve: Number,
-    bonficadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {
@@ -230,7 +230,7 @@ export const clases = [
     espacioConjuroNivelSiete: Number,
     espacioConjuroNivelOcho: Number,
     espacioConjuroNivelNueve: Number,
-    bonficadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {
@@ -279,7 +279,7 @@ export const clases = [
     espacioConjuroNivelTres: Number,
     espacioConjuroNivelCuatro: Number,
     espacioConjuroNivelCinco: Number,
-    bonficadorAtaqueConjuro: Number,
+    bonificadorAtaqueConjuro: String,
     cdSalvacionConjuro: Number,
   },
   {

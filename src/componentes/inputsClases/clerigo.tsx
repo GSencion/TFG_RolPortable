@@ -50,11 +50,11 @@ export default function InputClerigo({ datosClerigo, setDatosClerigo }: any) {
             estilosGlobales.inputTamanyoPequenyo,
           ]}
           value={datosClerigo.bonficadorAtaqueConjuro}
-          keyboardType="numeric"
+          // keyboardType="numeric"
           onChangeText={(valor) => {
             setDatosClerigo({
               ...datosClerigo,
-              bonificadorAtaqueConjuro: Number(valor),
+              bonificadorAtaqueConjuro: valor,
             });
           }}
         ></TextInput>

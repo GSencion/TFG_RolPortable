@@ -18,7 +18,7 @@ import { Image } from "expo-image";
 //Importamos el componente de clases
 import { clases } from "@/componentes/clases";
 //Importamos el componente de los estilos globales
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 //Importamos el useState desde react
 import { useEffect, useState } from "react";
 
@@ -44,6 +44,7 @@ import { useAudioPlayer } from "expo-audio";
 
 // Importamos los componentes para el almacenamiento
 import {
+  actualizarPersonaje,
   cargarPersonaje,
   eliminarPersonaje,
   guardarPersonaje,
@@ -67,6 +68,11 @@ export default function Personaje() {
   // Variable que almacenará el audio
   const estadoSonido = useAudioPlayer(
     require("@/assets/audio/efecto_sonido_estados.mp3"),
+  );
+
+  // Variable de control
+  const [nombreOriginal, setNombreOriginal] = useState<string | null>(
+    typeof nombre === "string" ? nombre : null,
   );
 
   // Array donde se almacenarán los booleanos de los estados alterados
@@ -120,7 +126,7 @@ export default function Personaje() {
       espacioConjuroNivelOcho: 0,
       espacioConjuroNivelNueve: 0,
       canalizadorArcano: "",
-      bonficadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     brujo: {
@@ -128,7 +134,7 @@ export default function Personaje() {
       nivelDeConjuro: 0,
       arcanumMistico: "",
       maestroSobrenatural: "",
-      bonificadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     clerigo: {
@@ -143,7 +149,7 @@ export default function Personaje() {
       espacioConjuroNivelSiete: 0,
       espacioConjuroNivelOcho: 0,
       espacioConjuroNivelNueve: 0,
-      bonficadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     druida: {
@@ -158,7 +164,7 @@ export default function Personaje() {
       espacioConjuroNivelSiete: 0,
       espacioConjuroNivelOcho: 0,
       espacioConjuroNivelNueve: 0,
-      bonificadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     explorador: {
@@ -168,7 +174,7 @@ export default function Personaje() {
       espacioConjuroNivelTres: 0,
       espacioConjuroNivelCuatro: 0,
       espacioConjuroNivelCinco: 0,
-      bonficadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     guerrero: {
@@ -194,7 +200,7 @@ export default function Personaje() {
       espacioConjuroNivelSiete: 0,
       espacioConjuroNivelOcho: 0,
       espacioConjuroNivelNueve: 0,
-      bonficadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     mago: {
@@ -210,7 +216,7 @@ export default function Personaje() {
       espacioConjuroNivelSiete: 0,
       espacioConjuroNivelOcho: 0,
       espacioConjuroNivelNueve: 0,
-      bonificadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     monje: {
@@ -233,7 +239,7 @@ export default function Personaje() {
       espacioConjuroNivelTres: 0,
       espacioConjuroNivelCuatro: 0,
       espacioConjuroNivelCinco: 0,
-      bonficadorAtaqueConjuro: 0,
+      bonificadorAtaqueConjuro: "0",
       cdSalvacionConjuro: 0,
     },
     picaro: {
@@ -267,7 +273,8 @@ export default function Personaje() {
   async function guardarDatos() {
     // Condicional que evalua si el nombre esta vacio
     if (datosPersonaje.nombre.trim() === "") {
-      console.log("Introduce un nombre para el personaje");
+      alert("Introduce un nombre para el personaje para poder guardarlo");
+      // console.log("Introduce un nombre para el personaje");
       return;
     }
 
@@ -280,25 +287,44 @@ export default function Personaje() {
       estadosAlterados,
     };
 
-    // Guardamos el personaje
-    const resultado = await guardarPersonaje(estadoPersonaje);
+    // Si no existe un nombre original, es un personaje nuevo
+    if (nombreOriginal === null) {
+      const resultado = await guardarPersonaje(estadoPersonaje);
 
-    if (resultado === "guardado") {
-      console.log("Personaje guardado correctamente");
-    } else if (resultado === "duplicado") {
-      console.log("El nombre ya está en uso");
+      if (resultado === "guardado") {
+        setNombreOriginal(estadoPersonaje.nombre);
+        alert("Éxito, personaje guardado correctamente");
+      } else if (resultado === "duplicado") {
+        alert("Aviso, ese nombre ya está en uso");
+      } else {
+        alert("Error, no se ha podido guardar el personaje");
+      }
     } else {
-      console.log("Se ha producido un error al guardar");
+      // Si existe un nombre original, actualizamos el personaje
+      const resultado = await actualizarPersonaje(
+        nombreOriginal,
+        estadoPersonaje,
+      );
+      if (resultado) {
+        alert("Personaje guardado correctamente");
+        // console.log("Personaje guardado correctamente");
+      } else {
+        alert("Se ha producido un error al guardar");
+        // console.log("Se ha producido un error al guardar");
+      }
     }
+
     // await comprobarAlmacenamiento();
   }
-  // Actualizar personaje
+
   // Borrar personaje
   async function borrarDatos() {
     const resultado = await eliminarPersonaje(datosPersonaje.nombre);
 
     if (resultado) {
-      console.log("Personaje eliminado");
+      alert("Personaje borrado correctamente");
+      router.back();
+      // console.log("Personaje eliminado");
     }
   }
   return (
@@ -372,7 +398,9 @@ export default function Personaje() {
                   onPress={guardarDatos}
                 >
                   <Text style={estilosPlantilla.botonesTexto}>
-                    Guardar personaje
+                    {nombreOriginal === null
+                      ? "Guardar personaje"
+                      : "Actualizar personaje"}
                   </Text>
                   <Ionicons
                     style={estilosPlantilla.botonesIconos}
