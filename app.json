@@ -4,7 +4,7 @@
     "slug": "RolPortable",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/Icono.png",
     "scheme": "rolportable",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -21,7 +21,7 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/Icono.png"
     },
     "plugins": [
       "expo-router",

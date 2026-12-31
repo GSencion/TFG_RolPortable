@@ -1,6 +1,8 @@
 //Importación de los modulos y de los componentes
 // Modulos de React Native
 import {
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -254,6 +256,47 @@ export default function Personaje() {
     },
   });
 
+  // Variable que almacenará el color representativo
+  let colorClase = "";
+  // Condicional para evaluar la clase escogida y asignar el color correspondiente a la variable
+  switch (clase) {
+    case "Bárbaro":
+      colorClase = estilosGlobales.Barbaro.color;
+      break;
+    case "Bardo":
+      colorClase = estilosGlobales.Bardo.color;
+      break;
+    case "Brujo":
+      colorClase = estilosGlobales.Brujo.color;
+      break;
+    case "Clérigo":
+      colorClase = estilosGlobales.Clerigo.color;
+      break;
+    case "Druida":
+      colorClase = estilosGlobales.Druida.color;
+      break;
+    case "Explorador":
+      colorClase = estilosGlobales.Explorador.color;
+      break;
+    case "Guerrero":
+      colorClase = estilosGlobales.Guerrero.color;
+      break;
+    case "Hechicero":
+      colorClase = estilosGlobales.Hechicero.color;
+      break;
+    case "Mago":
+      colorClase = estilosGlobales.Mago.color;
+      break;
+    case "Monje":
+      colorClase = estilosGlobales.Monje.color;
+      break;
+    case "Paladín":
+      colorClase = estilosGlobales.Paladin.color;
+      break;
+    case "Pícaro":
+      colorClase = estilosGlobales.Picaro.color;
+      break;
+  }
   // Funciones asincronas que almacenarán o cargarán los datos
   // Cargar personaje
   useEffect(() => {
@@ -269,7 +312,7 @@ export default function Personaje() {
     }
     recuperarDatos();
   }, [nombre]);
-  // Guardar
+  // Guardar/actualizar
   async function guardarDatos() {
     // Condicional que evalua si el nombre esta vacio
     if (datosPersonaje.nombre.trim() === "") {
@@ -335,479 +378,491 @@ export default function Personaje() {
         { flexDirection: horizontal ? "row" : "column" },
       ]}
     >
-      {/* Scroll vertical */}
-      <ScrollView style={{ flex: 1 }}>
-        {/* <Text>Height: {height}</Text>
-        <Text>Width: {width}</Text> */}
-        {/* Contenedor primario que desplegará los recursos globales que comparten todas las clases */}
-        <View style={estilosPlantilla.containerRecursosGlobales}>
-          {/* Contendor donde se desplegará la imgen de la clase, el nombre y el nivel */}
-          <View style={estilosPlantilla.containerRecursosGlobalesPrimero}>
-            <View>
-              <Text style={estilosPlantilla.nombreClase}>{clase}</Text>
-              <Image
-                source={claseEscudo}
-                style={estilosPlantilla.escudoArquetipo}
-              />
-            </View>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        {/* Scroll vertical */}
+        <ScrollView
+          style={{ flex: 1, borderWidth: 3, borderColor: colorClase }}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* Contenedor primario que desplegará los recursos globales que comparten todas las clases */}
+          <View style={estilosPlantilla.containerRecursosGlobales}>
+            {/* Contendor donde se desplegará la imgen de la clase, el nombre y el nivel */}
+            <View style={estilosPlantilla.containerRecursosGlobalesPrimero}>
+              <View>
+                <Text style={estilosPlantilla.nombreClase}>{clase}</Text>
+                <Image
+                  source={claseEscudo}
+                  style={estilosPlantilla.escudoArquetipo}
+                />
+              </View>
 
-            {/* Nombre y nivel del personaje */}
-            <View>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Nombre y nivel del personaje
-              </Text>
-              <View
-                style={estilosPlantilla.containerRecursosGlobalesPrimeroHijo}
-              >
-                {/* Nombre del personaje */}
+              {/* Nombre y nivel del personaje */}
+              <View>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Nombre y nivel del personaje
+                </Text>
+                <View
+                  style={estilosPlantilla.containerRecursosGlobalesPrimeroHijo}
+                >
+                  {/* Nombre del personaje */}
+                  <TextInput
+                    style={[
+                      estilosGlobales.inputsGeneral,
+                      estilosGlobales.inputTamanyoMediano,
+                    ]}
+                    value={datosPersonaje.nombre}
+                    onChangeText={(entrada) =>
+                      setDatosPersonaje({ ...datosPersonaje, nombre: entrada })
+                    }
+                  ></TextInput>
+                  {/* Nivel del personaje */}
+                  <TextInput
+                    style={[
+                      estilosGlobales.inputsGeneral,
+                      estilosGlobales.inputTamanyoPequenyo,
+                    ]}
+                    keyboardType="numeric"
+                    value={datosPersonaje.nivel}
+                    // placeholder="Nivel de personaje"
+                    onChangeText={(entrada) =>
+                      setDatosPersonaje({
+                        ...datosPersonaje,
+                        nivel: Number(entrada),
+                      })
+                    }
+                  ></TextInput>
+                </View>
+                {/* Botones para la gestion del almacenamiento del personaje */}
+                <View style={estilosPlantilla.containerBotones}>
+                  {/* Guardar personaje */}
+                  <Pressable
+                    style={[
+                      estilosPlantilla.botones,
+                      estilosPlantilla.botonGuardar,
+                    ]}
+                    onPress={guardarDatos}
+                  >
+                    <Text style={estilosPlantilla.botonesTexto}>
+                      {nombreOriginal === null
+                        ? "Guardar personaje"
+                        : "Actualizar personaje"}
+                    </Text>
+                    <Ionicons
+                      style={estilosPlantilla.botonesIconos}
+                      name={"save-outline"}
+                      // style={estilos.iconoCerrarModal}
+                    ></Ionicons>
+                  </Pressable>
+                  {/* Borrar personaje */}
+                  <Pressable
+                    style={[
+                      estilosPlantilla.botones,
+                      estilosPlantilla.botonBorrar,
+                    ]}
+                    onPress={borrarDatos}
+                  >
+                    <Text style={estilosPlantilla.botonesTexto}>
+                      Borrar personaje
+                    </Text>
+                    <Ionicons
+                      style={estilosPlantilla.botonesIconos}
+                      name={"trash-outline"}
+                      // style={estilos.iconoCerrarModal}
+                    ></Ionicons>
+                  </Pressable>
+                </View>
+              </View>
+            </View>
+            {/* Contenedor principal de los recuros globales */}
+            <View style={estilosPlantilla.containerRecursosGlobalesSegundo}>
+              {/* Entrada del tipo de dado de vida*/}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Tipo de dado
+                </Text>
                 <TextInput
                   style={[
                     estilosGlobales.inputsGeneral,
-                    estilosGlobales.inputTamanyoMediano,
+                    estilosGlobales.inputTamanyoPequenyo,
                   ]}
-                  value={datosPersonaje.nombre}
+                  value={datosPersonaje.tipoDado}
                   onChangeText={(entrada) =>
-                    setDatosPersonaje({ ...datosPersonaje, nombre: entrada })
+                    setDatosPersonaje({ ...datosPersonaje, tipoDado: entrada })
                   }
                 ></TextInput>
-                {/* Nivel del personaje */}
+              </View>
+              {/* Puntos de golpe máximos */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Puntos de golpe máximos
+                </Text>
                 <TextInput
                   style={[
                     estilosGlobales.inputsGeneral,
                     estilosGlobales.inputTamanyoPequenyo,
                   ]}
                   keyboardType="numeric"
-                  value={datosPersonaje.nivel}
-                  // placeholder="Nivel de personaje"
+                  value={datosPersonaje.puntosGolpeMaximos}
                   onChangeText={(entrada) =>
                     setDatosPersonaje({
                       ...datosPersonaje,
-                      nivel: Number(entrada),
+                      puntosGolpeMaximos: Number(entrada),
                     })
                   }
                 ></TextInput>
               </View>
-              {/* Botones para la gestion del almacenamiento del personaje */}
-              <View style={estilosPlantilla.containerBotones}>
-                {/* Guardar personaje */}
-                <Pressable
+              {/* Puntos de golpe actuales */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Puntos de golpe actuales
+                </Text>
+                <TextInput
                   style={[
-                    estilosPlantilla.botones,
-                    estilosPlantilla.botonGuardar,
+                    estilosGlobales.inputsGeneral,
+                    estilosGlobales.inputTamanyoPequenyo,
                   ]}
-                  onPress={guardarDatos}
-                >
-                  <Text style={estilosPlantilla.botonesTexto}>
-                    {nombreOriginal === null
-                      ? "Guardar personaje"
-                      : "Actualizar personaje"}
-                  </Text>
-                  <Ionicons
-                    style={estilosPlantilla.botonesIconos}
-                    name={"save-outline"}
-                    // style={estilos.iconoCerrarModal}
-                  ></Ionicons>
-                </Pressable>
-                {/* Borrar personaje */}
-                <Pressable
+                  keyboardType="numeric"
+                  value={datosPersonaje.puntosGolpeActuales}
+                  onChangeText={(entrada) =>
+                    setDatosPersonaje({
+                      ...datosPersonaje,
+                      puntosGolpeActuales: Number(entrada),
+                    })
+                  }
+                ></TextInput>
+              </View>
+              {/* Puntos de golpe temporales */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Puntos de golpe temporales
+                </Text>
+                <TextInput
                   style={[
-                    estilosPlantilla.botones,
-                    estilosPlantilla.botonBorrar,
+                    estilosGlobales.inputsGeneral,
+                    estilosGlobales.inputTamanyoPequenyo,
                   ]}
-                  onPress={borrarDatos}
-                >
-                  <Text style={estilosPlantilla.botonesTexto}>
-                    Borrar personaje
-                  </Text>
-                  <Ionicons
-                    style={estilosPlantilla.botonesIconos}
-                    name={"trash-outline"}
-                    // style={estilos.iconoCerrarModal}
-                  ></Ionicons>
-                </Pressable>
+                  keyboardType="numeric"
+                  value={datosPersonaje.puntosGolpeTemporales}
+                  onChangeText={(entrada) =>
+                    setDatosPersonaje({
+                      ...datosPersonaje,
+                      puntosGolpeTemporales: Number(entrada),
+                    })
+                  }
+                ></TextInput>
+              </View>
+              {/* Clase de armadura */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Clase de armadura
+                </Text>
+                <TextInput
+                  style={[
+                    estilosGlobales.inputsGeneral,
+                    estilosGlobales.inputTamanyoPequenyo,
+                  ]}
+                  keyboardType="numeric"
+                  value={datosPersonaje.claseArmadura}
+                  onChangeText={(entrada) =>
+                    setDatosPersonaje({
+                      ...datosPersonaje,
+                      claseArmadura: Number(entrada),
+                    })
+                  }
+                ></TextInput>
+              </View>
+              {/* Iniciativa */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Iniciativa
+                </Text>
+                <TextInput
+                  style={[
+                    estilosGlobales.inputsGeneral,
+                    estilosGlobales.inputTamanyoPequenyo,
+                  ]}
+                  // keyboardType="numeric"
+                  value={datosPersonaje.iniciativa}
+                  onChangeText={(entrada) =>
+                    setDatosPersonaje({
+                      ...datosPersonaje,
+                      iniciativa: entrada,
+                    })
+                  }
+                ></TextInput>
+              </View>
+              {/* Velocidad de movimiento */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Velocidad de movimiento
+                </Text>
+                <TextInput
+                  style={[
+                    estilosGlobales.inputsGeneral,
+                    estilosGlobales.inputTamanyoPequenyo,
+                  ]}
+                  keyboardType="numeric"
+                  value={datosPersonaje.velocidad}
+                  onChangeText={(entrada) =>
+                    setDatosPersonaje({
+                      ...datosPersonaje,
+                      velocidad: Number(entrada),
+                    })
+                  }
+                ></TextInput>
+              </View>
+              {/* Cd de salvación de muerte superada */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Salvación de muerte superada
+                </Text>
+                <TextInput
+                  style={[
+                    estilosGlobales.inputsGeneral,
+                    estilosGlobales.inputTamanyoPequenyo,
+                  ]}
+                  keyboardType="numeric"
+                  value={datosPersonaje.salvacionMuerteSuperada}
+                  onChangeText={(entrada) =>
+                    setDatosPersonaje({
+                      ...datosPersonaje,
+                      salvacionMuerteSuperada: Number(entrada),
+                    })
+                  }
+                ></TextInput>
+              </View>
+              {/* Cd de salvación de muerte fallido */}
+              <View style={estilosPlantilla.contendorInputsPadre}>
+                <Text style={estilosPlantilla.textoTituloInput}>
+                  Salvación de muerte fallida
+                </Text>
+                <TextInput
+                  style={[
+                    estilosGlobales.inputsGeneral,
+                    estilosGlobales.inputTamanyoPequenyo,
+                  ]}
+                  keyboardType="numeric"
+                  value={datosPersonaje.salvacionMuerteFallida}
+                  onChangeText={(entrada) =>
+                    setDatosPersonaje({
+                      ...datosPersonaje,
+                      salvacionMuerteFallida: Number(entrada),
+                    })
+                  }
+                ></TextInput>
               </View>
             </View>
           </View>
-          {/* Contenedor principal de los recuros globales */}
-          <View style={estilosPlantilla.containerRecursosGlobalesSegundo}>
-            {/* Entrada del tipo de dado de vida*/}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Tipo de dado
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                value={datosPersonaje.tipoDado}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({ ...datosPersonaje, tipoDado: entrada })
-                }
-              ></TextInput>
-            </View>
-            {/* Puntos de golpe máximos */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Puntos de golpe máximos
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                keyboardType="numeric"
-                value={datosPersonaje.puntosGolpeMaximos}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    puntosGolpeMaximos: Number(entrada),
-                  })
-                }
-              ></TextInput>
-            </View>
-            {/* Puntos de golpe actuales */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Puntos de golpe actuales
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                keyboardType="numeric"
-                value={datosPersonaje.puntosGolpeActuales}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    puntosGolpeActuales: Number(entrada),
-                  })
-                }
-              ></TextInput>
-            </View>
-            {/* Puntos de golpe temporales */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Puntos de golpe temporales
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                keyboardType="numeric"
-                value={datosPersonaje.puntosGolpeTemporales}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    puntosGolpeTemporales: Number(entrada),
-                  })
-                }
-              ></TextInput>
-            </View>
-            {/* Clase de armadura */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Clase de armadura
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                keyboardType="numeric"
-                value={datosPersonaje.claseArmadura}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    claseArmadura: Number(entrada),
-                  })
-                }
-              ></TextInput>
-            </View>
-            {/* Iniciativa */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>Iniciativa</Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                // keyboardType="numeric"
-                value={datosPersonaje.iniciativa}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    iniciativa: entrada,
-                  })
-                }
-              ></TextInput>
-            </View>
-            {/* Velocidad de movimiento */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Velocidad de movimiento
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                keyboardType="numeric"
-                value={datosPersonaje.velocidad}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    velocidad: Number(entrada),
-                  })
-                }
-              ></TextInput>
-            </View>
-            {/* Cd de salvación de muerte superada */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Salvación de muerte superada
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                keyboardType="numeric"
-                value={datosPersonaje.salvacionMuerteSuperada}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    salvacionMuerteSuperada: Number(entrada),
-                  })
-                }
-              ></TextInput>
-            </View>
-            {/* Cd de salvación de muerte fallido */}
-            <View style={estilosPlantilla.contendorInputsPadre}>
-              <Text style={estilosPlantilla.textoTituloInput}>
-                Salvación de muerte fallida
-              </Text>
-              <TextInput
-                style={[
-                  estilosGlobales.inputsGeneral,
-                  estilosGlobales.inputTamanyoPequenyo,
-                ]}
-                keyboardType="numeric"
-                value={datosPersonaje.salvacionMuerteFallida}
-                onChangeText={(entrada) =>
-                  setDatosPersonaje({
-                    ...datosPersonaje,
-                    salvacionMuerteFallida: Number(entrada),
-                  })
-                }
-              ></TextInput>
-            </View>
-          </View>
-        </View>
-        {/* Contenedor secundario que desplegará los recursos especificos de cada clase */}
-        <View style={estilosPlantilla.containerRecursosEspecificos}>
-          {/* Evaluación de la clase escogida para el deespliege de los inputs */}
-          {/* Bárbaro */}
-          {clase === "Bárbaro" && (
-            <InputBarbaro
-              datosBarbaro={datosEspecificos.barbaro}
-              setDatosBarbaro={(
-                nuevosDatos: typeof datosEspecificos.barbaro,
-              ) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  barbaro: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Bardo */}
-          {clase === "Bardo" && (
-            <InputBardo
-              datosBardo={datosEspecificos.bardo}
-              setDatosBardo={(nuevosDatos: typeof datosEspecificos.bardo) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  bardo: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Brujo */}
-          {clase === "Brujo" && (
-            <InputBrujo
-              datosBrujo={datosEspecificos.brujo}
-              setDatosBrujo={(nuevosDatos: typeof datosEspecificos.brujo) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  brujo: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Clérigo */}
-          {clase === "Clérigo" && (
-            <InputClerigo
-              datosClerigo={datosEspecificos.clerigo}
-              setDatosClerigo={(
-                nuevosDatos: typeof datosEspecificos.clerigo,
-              ) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  clerigo: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Druida */}
-          {clase === "Druida" && (
-            <InputDruida
-              datosDruida={datosEspecificos.druida}
-              setDatosDruida={(nuevosDatos: typeof datosEspecificos.druida) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  druida: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Explorador */}
-          {clase === "Explorador" && (
-            <InputExplorador
-              datosExplorador={datosEspecificos.explorador}
-              setDatosExplorador={(
-                nuevosDatos: typeof datosEspecificos.explorador,
-              ) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  explorador: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Guerrero */}
-          {clase === "Guerrero" && (
-            <InputGuerrero
-              datosGuerrero={datosEspecificos.guerrero}
-              setDatosGuerrero={(
-                nuevosDatos: typeof datosEspecificos.guerrero,
-              ) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  guerrero: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Hechicero */}
-          {clase === "Hechicero" && (
-            <InputHechicero
-              datosHechicero={datosEspecificos.hechicero}
-              setDatosHechicero={(
-                nuevosDatos: typeof datosEspecificos.hechicero,
-              ) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  hechicero: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Mago */}
-          {clase === "Mago" && (
-            <InputMago
-              datosMago={datosEspecificos.mago}
-              setDatosMago={(nuevosDatos: typeof datosEspecificos.mago) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  mago: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Monje */}
-          {clase === "Monje" && (
-            <InputMonje
-              datosMonje={datosEspecificos.monje}
-              setDatosMonje={(nuevosDatos: typeof datosEspecificos.monje) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  monje: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Paladin */}
-          {clase === "Paladín" && (
-            <InputPaladin
-              datosPaladin={datosEspecificos.paladin}
-              setDatosPaladin={(
-                nuevosDatos: typeof datosEspecificos.paladin,
-              ) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  paladin: nuevosDatos,
-                });
-              }}
-            />
-          )}
-          {/* Pícaro */}
-          {clase === "Pícaro" && (
-            <InputPicaro
-              datosPicaro={datosEspecificos.picaro}
-              setDatosPicaro={(nuevosDatos: typeof datosEspecificos.picaro) => {
-                setDatosEspecificos({
-                  ...datosEspecificos,
-                  picaro: nuevosDatos,
-                });
-              }}
-            />
-          )}
-        </View>
-        {/* Conentedor terciario donde se desplegará los inputs añadidos por el jugador que suplan las necesidades del multiclase */}
-
-        {/* Contenedor que alamcenará los estados alterados que puede sufrir el personaje */}
-        <View>
-          <Text
-            style={[
-              estilosPlantilla.textoTituloInput,
-              estilosPlantilla.tituloSeccion,
-            ]}
-          >
-            Estados alterados
-          </Text>
-          <View style={estilosPlantilla.contenedorEstadosAlterados}>
-            {Object.entries(estadosAlterados).map(([estado, activo]) => (
-              <Pressable
-                key={estado}
-                style={[
-                  estilosPlantilla.botonesEstados,
-                  { backgroundColor: activo ? "#FF4D4A" : "#25292e" },
-                ]}
-                onPress={() => {
-                  setEstadosAlterados({
-                    ...estadosAlterados,
-                    [estado]: !activo,
+          {/* Contenedor secundario que desplegará los recursos especificos de cada clase */}
+          <View style={estilosPlantilla.containerRecursosEspecificos}>
+            {/* Evaluación de la clase escogida para el deespliege de los inputs */}
+            {/* Bárbaro */}
+            {clase === "Bárbaro" && (
+              <InputBarbaro
+                datosBarbaro={datosEspecificos.barbaro}
+                setDatosBarbaro={(
+                  nuevosDatos: typeof datosEspecificos.barbaro,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    barbaro: nuevosDatos,
                   });
-                  estadoSonido.seekTo(0);
-                  estadoSonido.play();
                 }}
-              >
-                <Text
-                  style={[
-                    estilosPlantilla.textoCuerpoInput,
-                    { color: activo ? "#000000" : "#FFF" },
-                  ]}
-                >
-                  {estado.charAt(0).toUpperCase() + estado.slice(1)}
-                </Text>
-              </Pressable>
-            ))}
+              />
+            )}
+            {/* Bardo */}
+            {clase === "Bardo" && (
+              <InputBardo
+                datosBardo={datosEspecificos.bardo}
+                setDatosBardo={(nuevosDatos: typeof datosEspecificos.bardo) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    bardo: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Brujo */}
+            {clase === "Brujo" && (
+              <InputBrujo
+                datosBrujo={datosEspecificos.brujo}
+                setDatosBrujo={(nuevosDatos: typeof datosEspecificos.brujo) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    brujo: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Clérigo */}
+            {clase === "Clérigo" && (
+              <InputClerigo
+                datosClerigo={datosEspecificos.clerigo}
+                setDatosClerigo={(
+                  nuevosDatos: typeof datosEspecificos.clerigo,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    clerigo: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Druida */}
+            {clase === "Druida" && (
+              <InputDruida
+                datosDruida={datosEspecificos.druida}
+                setDatosDruida={(
+                  nuevosDatos: typeof datosEspecificos.druida,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    druida: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Explorador */}
+            {clase === "Explorador" && (
+              <InputExplorador
+                datosExplorador={datosEspecificos.explorador}
+                setDatosExplorador={(
+                  nuevosDatos: typeof datosEspecificos.explorador,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    explorador: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Guerrero */}
+            {clase === "Guerrero" && (
+              <InputGuerrero
+                datosGuerrero={datosEspecificos.guerrero}
+                setDatosGuerrero={(
+                  nuevosDatos: typeof datosEspecificos.guerrero,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    guerrero: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Hechicero */}
+            {clase === "Hechicero" && (
+              <InputHechicero
+                datosHechicero={datosEspecificos.hechicero}
+                setDatosHechicero={(
+                  nuevosDatos: typeof datosEspecificos.hechicero,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    hechicero: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Mago */}
+            {clase === "Mago" && (
+              <InputMago
+                datosMago={datosEspecificos.mago}
+                setDatosMago={(nuevosDatos: typeof datosEspecificos.mago) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    mago: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Monje */}
+            {clase === "Monje" && (
+              <InputMonje
+                datosMonje={datosEspecificos.monje}
+                setDatosMonje={(nuevosDatos: typeof datosEspecificos.monje) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    monje: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Paladin */}
+            {clase === "Paladín" && (
+              <InputPaladin
+                datosPaladin={datosEspecificos.paladin}
+                setDatosPaladin={(
+                  nuevosDatos: typeof datosEspecificos.paladin,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    paladin: nuevosDatos,
+                  });
+                }}
+              />
+            )}
+            {/* Pícaro */}
+            {clase === "Pícaro" && (
+              <InputPicaro
+                datosPicaro={datosEspecificos.picaro}
+                setDatosPicaro={(
+                  nuevosDatos: typeof datosEspecificos.picaro,
+                ) => {
+                  setDatosEspecificos({
+                    ...datosEspecificos,
+                    picaro: nuevosDatos,
+                  });
+                }}
+              />
+            )}
           </View>
-        </View>
-      </ScrollView>
+          {/* Conentedor terciario donde se desplegará los inputs añadidos por el jugador que suplan las necesidades del multiclase */}
+
+          {/* Contenedor que alamcenará los estados alterados que puede sufrir el personaje */}
+          <View>
+            <Text
+              style={[
+                estilosPlantilla.textoTituloInput,
+                estilosPlantilla.tituloSeccion,
+              ]}
+            >
+              Estados alterados
+            </Text>
+            <View style={estilosPlantilla.contenedorEstadosAlterados}>
+              {Object.entries(estadosAlterados).map(([estado, activo]) => (
+                <Pressable
+                  key={estado}
+                  style={[
+                    estilosPlantilla.botonesEstados,
+                    { backgroundColor: activo ? "#FF4D4A" : "#25292e" },
+                  ]}
+                  onPress={() => {
+                    setEstadosAlterados({
+                      ...estadosAlterados,
+                      [estado]: !activo,
+                    });
+                    estadoSonido.seekTo(0);
+                    estadoSonido.play();
+                  }}
+                >
+                  <Text
+                    style={[
+                      estilosPlantilla.textoCuerpoInput,
+                      { color: activo ? "#000000" : "#FFF" },
+                    ]}
+                  >
+                    {estado.charAt(0).toUpperCase() + estado.slice(1)}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -817,8 +872,8 @@ const estilosPlantilla = StyleSheet.create({
     flex: 1,
     backgroundColor: "#25292e",
     paddingHorizontal: 5,
-    borderWidth: 1,
-    borderBlockColor: "red",
+    // borderWidth: 1,
+    // borderBlockColor: "red",
     margin: "auto",
     // justifyContent: "center",
     // alignItems: "center",
@@ -847,8 +902,8 @@ const estilosPlantilla = StyleSheet.create({
   // },
   containerRecursosGlobalesPrimeroHijo: {
     flexDirection: "row",
-    borderWidth: 1,
-    borderBlockColor: "pink",
+    // borderWidth: 1,
+    // borderBlockColor: "pink",
   },
   containerRecursosEspecificos: {
     flexDirection: "row",
@@ -858,6 +913,7 @@ const estilosPlantilla = StyleSheet.create({
   escudoArquetipo: {
     width: 150,
     height: 150,
+    marginHorizontal: 10,
     backgroundColor: "#FFFFFF",
   },
   contendorInputsPadre: {
@@ -874,14 +930,21 @@ const estilosPlantilla = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "nowrap",
     alignItems: "center",
+    justifyContent: "center",
     gap: 5,
     padding: 5,
+    margin: 5,
     height: 50,
+    borderWidth: 1,
+    width: 150,
   },
   botonGuardar: {
     backgroundColor: "#FFFD33D",
+    borderColor: "#4AB3FF",
   },
-  botonBorrar: {},
+  botonBorrar: {
+    borderColor: "#FF4D4A",
+  },
   botonesTexto: {
     color: estilosGlobales.Inicio.texto,
   },
@@ -917,7 +980,7 @@ const estilosPlantilla = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 5,
-    paddingBottom: 50,
+    paddingBottom: 100,
     justifyContent: "center",
   },
   botonesEstados: {

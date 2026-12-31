@@ -41,17 +41,41 @@ export const estilosGlobales = {
   //   // borderColor: "yellow",
   // },
   //Estilos para las clases arquetipo
-  Artificiero: {},
-  Barbaro: {},
-  Bardo: {},
-  Brujo: {},
-  Clerigo: {},
-  Druida: {},
-  Explorador: {},
-  Guerrero: {},
-  Hechicero: {},
-  Mago: {},
-  Monje: {},
-  Paladin: {},
-  Picaro: {},
+  // Artificiero: {},
+  Barbaro: {
+    color: "#6E5149",
+  },
+  Bardo: {
+    color: "#D83F5F",
+  },
+  Brujo: {
+    color: "#8200E3",
+  },
+  Clerigo: {
+    color: "#FDF7CB",
+  },
+  Druida: {
+    color: "#0A6433",
+  },
+  Explorador: {
+    color: "#BF794F",
+  },
+  Guerrero: {
+    color: "#C6C6C4",
+  },
+  Hechicero: {
+    color: "#877FBE",
+  },
+  Mago: {
+    color: "#2E85C2",
+  },
+  Monje: {
+    color: "#FFFFFF",
+  },
+  Paladin: {
+    color: "#FFEC01",
+  },
+  Picaro: {
+    color: "#7D8AAD",
+  },
 };

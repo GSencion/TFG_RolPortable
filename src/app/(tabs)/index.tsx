@@ -311,6 +311,7 @@ const estilos = StyleSheet.create({
   tarjetasImagen: {
     width: 50,
     height: 50,
+    // backgroundColor: "#FFFFFF",
   },
   nuevoPersonaje: {
     flex: 1,
